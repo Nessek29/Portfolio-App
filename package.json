@@ -1,0 +1,7 @@
+{
+  "name": "portfolio-app",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
