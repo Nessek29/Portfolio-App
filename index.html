@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Simbil Nessek, software developer</title>
-    <meta name="claude:search" content="A personal portfolio site for a software developer in Ottawa, with project case studies, playable demos, skills and contact details. Visitors pick what they are hiring for and a small character routes them to the matching projects. Burgundy and white, clean and professional.">
+    <meta name="claude:search" content="A personal portfolio site for a software developer in Ottawa, with project case studies, playable demos, skills and contact details. Visitors pick what they are hiring for and a small character walks to the matching buildings and turns on the lights. An illustrated street at sunset where each building is a project.">
     <meta name="description" content="Simbil Nessek is a software developer in Ottawa. Case studies and playable demos in Java, C#, Python and JavaScript.">
     <meta property="og:title" content="Simbil Nessek, software developer in Ottawa">
     <meta property="og:description" content="Case studies and playable demos in Java, C#, Python and JavaScript.">
     <meta property="og:image" content="https://nessek29.github.io/Portfolio-App/docs/home.png">
     <link rel="icon" href="images/avatar.svg" type="image/svg+xml">
-    <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -18,59 +18,45 @@
 
     <header class="hero" id="top">
         <nav class="wrap" aria-label="Main">
-            <a class="brand" href="#top">Simbil Nessek</a>
             <a href="#work">Work</a>
             <a href="#skills">Skills</a>
             <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+            <a class="button" href="#contact">Contact</a>
         </nav>
 
         <div class="wrap intro">
-            <h1>Software developer in Ottawa, building apps from the database to the page.</h1>
             <div>
-                <p>I like software that is clear to use and hard to break. Here is what I've built and how it works.</p>
-                <p class="actions"><a class="button" href="#work">See my work</a> <a class="button plain" href="#contact">Contact me</a></p>
+                <h1>Simbil Nessek</h1>
+                <p class="role">Software developer in Ottawa</p>
+                <p>Every building on this street is something I built.</p>
             </div>
+            <fieldset id="topics">
+                <legend>What are you hiring for?</legend>
+                <label><input type="radio" name="role" value="backend" checked> Backend</label>
+                <label><input type="radio" name="role" value="frontend"> Frontend</label>
+                <label><input type="radio" name="role" value="data"> Data and automation</label>
+                <label><input type="radio" name="role" value="analysis"> Business analysis</label>
+            </fieldset>
         </div>
 
-        <div class="wrap">
-            <div class="router" id="router">
-                <svg class="wires" aria-hidden="true"></svg>
-                <fieldset>
-                    <legend>What are you hiring for?</legend>
-                    <label><input type="radio" name="role" value="backend" checked> Backend</label>
-                    <label><input type="radio" name="role" value="frontend"> Frontend</label>
-                    <label><input type="radio" name="role" value="data"> Data and automation</label>
-                    <label><input type="radio" name="role" value="analysis"> Business analysis</label>
-                </fieldset>
-                <div class="broker" aria-hidden="true">
-                    <svg viewBox="0 -8 50 58" shape-rendering="crispEdges">
-                        <g class="hat"><path fill="#96dfb4" d="M10 0h30v10H10z"/><path fill="#5cb98a" d="M10 8h30v2H10z"/></g>
-                        <path fill="#96dfb4" d="M20 20h10v10h20v10H40v10H30V40H20v10H10V40H0V30h20z"/><path fill="#5cb98a" d="M0 38h50v2H0z"/>
-                        <path class="eyes" fill="#2b0717" d="M22 23h2v4h-2zM26 23h2v4h-2z"/>
-                    </svg>
-                </div>
-                <div class="matches">
-                    <h2>Projects to look at</h2>
-                    <ul id="matches">
-                        <li class="on" data-id="firstevent"><a href="#firstevent">FirstEvent</a><span>Java and Spring Boot with a Solace broker</span></li>
-                        <li class="on" data-id="records"><a href="#records">Academic Records</a><span>C#, ASP.NET Core and SQL Server</span></li>
-                        <li data-id="study-buddy"><a href="#study-buddy">Study Buddy</a><span></span></li>
-                        <li data-id="employees"><a href="#employees">Employee Manager</a><span></span></li>
-                        <li data-id="todo"><a href="#todo">Smart Todo List</a><span></span></li>
-                    </ul>
-                </div>
-            </div>
-            <p class="aside">This works like an event broker: you publish to a topic, and only the subscribers to that topic get the message.</p>
+        <div class="scroller" id="scroller" tabindex="0" role="region" aria-label="My street of projects">
+            <svg class="street" viewBox="0 0 1374 440" role="group" aria-label="A street where each building is one of my projects"><g fill="#fff3da"><g transform="translate(-127 -292)"><path d="M560 372h110a17 17 0 0 0 0-34h-10a29 29 0 0 0-55-10a22 22 0 0 0-32 10h-13a17 17 0 0 0 0 34z"/></g><g transform="translate(560 -316)"><path d="M560 372h110a17 17 0 0 0 0-34h-10a29 29 0 0 0-55-10a22 22 0 0 0-32 10h-13a17 17 0 0 0 0 34z"/></g></g><g transform="translate(20 366) scale(1)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><g transform="translate(246 366) scale(0.72)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><g transform="translate(478 366)"><rect x="-3" y="-104" width="6" height="104" fill="#12302f"/><rect x="-13" y="-128" width="26" height="26" fill="#12302f" rx="5"/><rect x="-8" y="-123" width="16" height="16" fill="#ffd766" rx="3"/></g><g transform="translate(700 366) scale(0.8)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><g transform="translate(908 366)"><rect x="-3" y="-104" width="6" height="104" fill="#12302f"/><rect x="-13" y="-128" width="26" height="26" fill="#12302f" rx="5"/><rect x="-8" y="-123" width="16" height="16" fill="#ffd766" rx="3"/></g><g transform="translate(1136 366) scale(0.9)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><g transform="translate(1352 366) scale(1.05)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><path d="M-900 366H2300V440H-900z" fill="#17504c"/><path d="M-900 366H2300v10H-900z" fill="#12302f"/><a class="house lit" href="#firstevent" data-id="firstevent" data-x="128" aria-label="FirstEvent, go to the project"><g transform="translate(128 366)"><g id="b-firstevent"><path d="M34 -196l8 -104h6l8 104z" fill="#12302f"/><rect x="33" y="-262" width="24" height="5" fill="#12302f"/><rect x="36" y="-232" width="18" height="5" fill="#12302f"/><g class="waves" fill="none" stroke="#12302f" stroke-width="5" stroke-linecap="round"><path d="M31 -291a20 20 0 0 1 0 -28M59 -291a20 20 0 0 0 0 -28"/><path d="M20 -281a36 36 0 0 1 0 -48M70 -281a36 36 0 0 0 0 -48"/></g><circle cx="45" cy="-305" r="7" fill="#ffd766"/><rect x="-92" y="-186" width="184" height="186" fill="#17504c"/><path d="M70.0 -186h22v186h-22z" fill="#0d2726"/><rect x="-100" y="-198" width="200" height="14" fill="#12302f" rx="3"/><rect x="-74" y="-168" width="104" height="58" fill="#fff3da" rx="5"/><path d="M-74 -163l52 34 52 -34" fill="none" stroke="#f4633f" stroke-width="7"/><rect x="40" y="-170" width="30" height="62" fill="#12302f" rx="5"/><rect class="win" x="44" y="-166" width="22" height="54" rx="3"/><rect x="-80" y="-80" width="42" height="52" fill="#12302f" rx="5"/><rect class="win" x="-76" y="-76" width="34" height="44" rx="3"/><rect x="36" y="-80" width="34" height="52" fill="#12302f" rx="5"/><rect class="win" x="40" y="-76" width="26" height="44" rx="3"/><rect x="-23" y="-63" width="46" height="63" fill="#12302f" rx="4"/><rect x="-18" y="-58" width="36" height="58" fill="#f4633f" rx="2"/><rect class="win" x="-10" y="-50" width="20" height="20" rx="2"/><circle cx="11.0" cy="-22" r="2.500" fill="#ffd766"/></g></g><text x="128" y="421">FirstEvent</text></a><a class="house lit" href="#records" data-id="records" data-x="362" aria-label="Academic Records, go to the project"><g transform="translate(362 366)"><g id="b-records"><rect x="-22" y="-244" width="44" height="90" fill="#b64537"/><rect x="8" y="-244" width="14" height="90" fill="#9f3a30"/><path d="M-30 -242L0 -278L30 -242z" fill="#17504c"/><circle cx="0" cy="-219" r="16" fill="#fff3da" stroke="#12302f" stroke-width="4"/><path d="M0 -229v10h8" fill="none" stroke="#12302f" stroke-width="3.500" stroke-linecap="round"/><rect x="-98" y="-150" width="196" height="150" fill="#b64537"/><path d="M76.0 -150h22v150h-22z" fill="#9f3a30"/><rect x="-104" y="-160" width="208" height="13" fill="#fff3da" rx="2"/><path d="M-66 -158L0 -200L66 -158z" fill="#fff3da"/><rect x="-54" y="-112" width="108" height="10" fill="#fff3da" rx="2"/><rect x="-90" y="-136" width="32" height="42" fill="#12302f" rx="5"/><rect class="win" x="-86" y="-132" width="24" height="34" rx="3"/><rect x="-90" y="-76" width="32" height="42" fill="#12302f" rx="5"/><rect class="win" x="-86" y="-72" width="24" height="34" rx="3"/><rect x="58" y="-136" width="32" height="42" fill="#12302f" rx="5"/><rect class="win" x="62" y="-132" width="24" height="34" rx="3"/><rect x="58" y="-76" width="32" height="42" fill="#12302f" rx="5"/><rect class="win" x="62" y="-72" width="24" height="34" rx="3"/><rect x="-46" y="-104" width="13" height="104" fill="#fff3da"/><rect x="-37" y="-104" width="4" height="104" fill="#e2cda4"/><rect x="33" y="-104" width="13" height="104" fill="#fff3da"/><rect x="42" y="-104" width="4" height="104" fill="#e2cda4"/><rect x="-22" y="-67" width="44" height="67" fill="#12302f" rx="4"/><rect x="-17" y="-62" width="34" height="62" fill="#17504c" rx="2"/><rect class="win" x="-9" y="-54" width="18" height="20" rx="2"/><circle cx="10.0" cy="-22" r="2.500" fill="#ffd766"/><rect x="-60" y="-7" width="120" height="7" fill="#e2cda4"/></g></g><text x="362" y="421">Academic Records</text></a><a class="house" href="#study-buddy" data-id="study-buddy" data-x="592" aria-label="Study Buddy, go to the project"><g transform="translate(592 366)"><g id="b-study-buddy"><rect x="-84" y="-168" width="168" height="168" fill="#fff3da"/><path d="M62.0 -168h22v168h-22z" fill="#e8d3a8"/><path d="M-92 -164L-76 -196H76L92 -164z" fill="#7a2a2e"/><rect x="-64" y="-150" width="34" height="42" fill="#12302f" rx="15"/><rect class="win" x="-60" y="-146" width="26" height="34" rx="13"/><rect x="-17" y="-150" width="34" height="42" fill="#12302f" rx="15"/><rect class="win" x="-13" y="-146" width="26" height="34" rx="13"/><rect x="30" y="-150" width="34" height="42" fill="#12302f" rx="15"/><rect class="win" x="34" y="-146" width="26" height="34" rx="13"/><rect x="-76" y="-74" width="50" height="56" fill="#12302f" rx="5"/><rect class="win" x="-72" y="-70" width="42" height="48" rx="3"/><rect x="26" y="-74" width="50" height="56" fill="#12302f" rx="5"/><rect class="win" x="30" y="-70" width="42" height="48" rx="3"/><path d="M-84 -98h24l0 26a12 12 0 0 1 -24 0z" fill="#f4633f"/><path d="M-60 -98h24l0 26a12 12 0 0 1 -24 0z" fill="#fff3da"/><path d="M-36 -98h24l0 26a12 12 0 0 1 -24 0z" fill="#f4633f"/><path d="M-12 -98h24l0 26a12 12 0 0 1 -24 0z" fill="#fff3da"/><path d="M12 -98h24l0 26a12 12 0 0 1 -24 0z" fill="#f4633f"/><path d="M36 -98h24l0 26a12 12 0 0 1 -24 0z" fill="#fff3da"/><path d="M60 -98h24l0 26a12 12 0 0 1 -24 0z" fill="#f4633f"/><rect x="-21" y="-65" width="42" height="65" fill="#12302f" rx="4"/><rect x="-16" y="-60" width="32" height="60" fill="#17504c" rx="2"/><rect class="win" x="-8" y="-52" width="16" height="20" rx="2"/><circle cx="9.0" cy="-22" r="2.500" fill="#ffd766"/><g transform="translate(0 -214)"><rect x="-24" y="-20" width="40" height="34" fill="#12302f" rx="5"/><path d="M16 -14h8a8 8 0 0 1 0 18h-8" fill="none" stroke="#12302f" stroke-width="6"/><path class="steam" d="M-12 -30q6 -8 0 -16M4 -30q6 -8 0 -16" fill="none" stroke="#fff3da" stroke-width="5" stroke-linecap="round"/></g></g></g><text x="592" y="421">Study Buddy</text></a><a class="house" href="#employees" data-id="employees" data-x="806" aria-label="Employee Manager, go to the project"><g transform="translate(806 366)"><g id="b-employees"><rect x="-34" y="-318" width="68" height="22" fill="#0d2726"/><rect x="-4" y="-346" width="5" height="30" fill="#0d2726"/><rect x="-70" y="-300" width="140" height="300" fill="#12302f"/><path d="M48.0 -300h22v300h-22z" fill="#0d2726"/><rect x="-76" y="-308" width="152" height="12" fill="#17504c" rx="2"/><rect class="win" x="-56" y="-280" width="22" height="24" rx="2"/><rect class="win" x="-56" y="-242" width="22" height="24" rx="2"/><rect class="win" x="-56" y="-204" width="22" height="24" rx="2"/><rect class="win" x="-56" y="-166" width="22" height="24" rx="2"/><rect class="win" x="-56" y="-128" width="22" height="24" rx="2"/><rect class="win" x="-24" y="-280" width="22" height="24" rx="2"/><rect class="win" x="-24" y="-242" width="22" height="24" rx="2"/><rect class="win" x="-24" y="-204" width="22" height="24" rx="2"/><rect class="win" x="-24" y="-166" width="22" height="24" rx="2"/><rect class="win" x="-24" y="-128" width="22" height="24" rx="2"/><rect class="win" x="8" y="-280" width="22" height="24" rx="2"/><rect class="win" x="8" y="-242" width="22" height="24" rx="2"/><rect class="win" x="8" y="-204" width="22" height="24" rx="2"/><rect class="win" x="8" y="-166" width="22" height="24" rx="2"/><rect class="win" x="8" y="-128" width="22" height="24" rx="2"/><rect class="win" x="38" y="-280" width="22" height="24" rx="2"/><rect class="win" x="38" y="-242" width="22" height="24" rx="2"/><rect class="win" x="38" y="-204" width="22" height="24" rx="2"/><rect class="win" x="38" y="-166" width="22" height="24" rx="2"/><rect class="win" x="38" y="-128" width="22" height="24" rx="2"/><rect x="-46" y="-76" width="92" height="76" fill="#17504c"/><rect x="-24" y="-65" width="48" height="65" fill="#12302f" rx="4"/><rect x="-19" y="-60" width="38" height="60" fill="#f4633f" rx="2"/><rect class="win" x="-11" y="-52" width="22" height="20" rx="2"/><circle cx="12.0" cy="-22" r="2.500" fill="#ffd766"/></g></g><text x="806" y="421">Employee Manager</text></a><a class="house" href="#todo" data-id="todo" data-x="1022" aria-label="Smart Todo List, go to the project"><g transform="translate(1022 366)"><g id="b-todo"><rect x="34" y="-222" width="20" height="50" fill="#7a2a2e"/><rect x="-74" y="-132" width="148" height="132" fill="#ffd766"/><path d="M52.0 -132h22v132h-22z" fill="#eab94a"/><path d="M-92 -128L0 -214L92 -128z" fill="#17504c"/><path d="M0 -214L92 -128H60L0 -184z" fill="#0d2726"/><rect x="-19" y="-168" width="38" height="34" fill="#12302f" rx="15"/><rect class="win" x="-15" y="-164" width="30" height="26" rx="13"/><rect x="-62" y="-102" width="36" height="48" fill="#12302f" rx="5"/><rect class="win" x="-58" y="-98" width="28" height="40" rx="3"/><rect x="28" y="-102" width="34" height="48" fill="#12302f" rx="5"/><rect class="win" x="32" y="-98" width="26" height="40" rx="3"/><rect x="-22" y="-65" width="44" height="65" fill="#12302f" rx="4"/><rect x="-17" y="-60" width="34" height="60" fill="#7a2a2e" rx="2"/><rect class="win" x="-9" y="-52" width="18" height="20" rx="2"/><circle cx="10.0" cy="-22" r="2.500" fill="#ffd766"/><rect x="-3" y="-6" width="0" height="0" fill="#12302f"/><g transform="translate(-68 -34)"><rect x="-3" y="8" width="6" height="26" fill="#12302f"/><rect x="-22" y="-22" width="44" height="34" fill="#fff3da" rx="5"/><path d="M-11 -6l8 8 14 -15" fill="none" stroke="#17504c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><text x="1022" y="421">Smart Todo List</text></a><a class="house" href="#calculator" data-id="calculator" data-x="1246" aria-label="Calculator, go to the project"><g transform="translate(1246 366)"><g id="b-calculator"><rect x="-72" y="-226" width="144" height="226" fill="#f4633f"/><path d="M50.0 -226h22v226h-22z" fill="#d24a2b"/><rect x="-78" y="-234" width="156" height="12" fill="#12302f" rx="3"/><rect x="-56" y="-210" width="102" height="36" fill="#12302f" rx="5"/><text class="read" style="font:800 27px Gabarito,sans-serif;fill:#96dfb4" x="38" y="-184" text-anchor="end">145.5</text><rect class="win" x="-56" y="-160" width="24" height="20" rx="5"/><rect class="win" x="-56" y="-130" width="24" height="20" rx="5"/><rect class="win" x="-56" y="-100" width="24" height="20" rx="5"/><rect class="win" x="-18" y="-160" width="24" height="20" rx="5"/><rect class="win" x="-18" y="-130" width="24" height="20" rx="5"/><rect class="win" x="-18" y="-100" width="24" height="20" rx="5"/><rect class="win" x="20" y="-160" width="24" height="20" rx="5"/><rect class="win" x="20" y="-130" width="24" height="20" rx="5"/><rect class="win" x="20" y="-100" width="24" height="20" rx="5"/><rect x="-22" y="-63" width="44" height="63" fill="#12302f" rx="4"/><rect x="-17" y="-58" width="34" height="58" fill="#17504c" rx="2"/><rect class="win" x="-9" y="-50" width="18" height="20" rx="2"/><circle cx="10.0" cy="-22" r="2.500" fill="#ffd766"/></g></g><text x="1246" y="421">Calculator</text></a><g id="walker" class="walker" transform="translate(245 388) scale(1.45)" shape-rendering="crispEdges"><g class="hop"><g class="hat"><rect x="-15" y="-50" width="30" height="8" fill="#96dfb4"/><rect x="-15" y="-42" width="30" height="2" fill="#5cb98a"/></g><g class="leg"><rect x="-15" y="-12" width="10" height="12" fill="#96dfb4"/><rect x="-7" y="-12" width="2" height="12" fill="#5cb98a"/></g><g class="leg right"><rect x="5" y="-12" width="10" height="12" fill="#96dfb4"/><rect x="13" y="-12" width="2" height="12" fill="#5cb98a"/></g><rect x="-5" y="-30" width="10" height="10" fill="#96dfb4"/><rect x="-25" y="-20" width="50" height="8" fill="#96dfb4"/><rect x="-25" y="-12" width="50" height="2" fill="#5cb98a"/><g class="eyes"><rect x="-3" y="-27" width="2" height="4" fill="#12302f"/><rect x="1" y="-27" width="2" height="4" fill="#12302f"/></g></g></g></svg>
+        </div>
+
+        <div class="wrap results">
+            <ul id="matches" aria-live="polite">
+                <li><a href="#firstevent">FirstEvent</a> Java and Spring Boot with a Solace broker</li>
+                <li><a href="#records">Academic Records</a> C#, ASP.NET Core and SQL Server</li>
+            </ul>
         </div>
     </header>
 
     <main>
-        <section class="band" id="work">
+        <section class="band teal" id="work">
             <div class="wrap" id="firstevent">
                 <div class="split top">
                     <div>
-                        <h2>FirstEvent</h2>
+                        <div class="title"><svg class="icon" viewBox="-105 -345 210 345" aria-hidden="true"><use href="#b-firstevent"/></svg><h2>FirstEvent</h2></div>
                         <p class="lead">Takes a new developer from sign-up to their first real-time message through a Solace event broker, in four steps.</p>
                         <p>Many people sign up for a developer platform and leave before they see it work. FirstEvent gets them to one real result, then shows the owner where people give up.</p>
                         <p class="tech">Java 21, Spring Boot, Solace PubSub+, PostgreSQL, React, TypeScript, Docker</p>
@@ -83,7 +69,7 @@
                 <ol class="flow">
                     <li><strong>React page</strong>sends your message</li>
                     <li><strong>Spring Boot</strong>checks and publishes it</li>
-                    <li><strong>Solace broker</strong>delivers it to subscribers</li>
+                    <li class="courier"><strong>Solace broker</strong>delivers it to subscribers</li>
                     <li><strong>Spring Boot</strong>receives it and records the step</li>
                     <li><strong>React page</strong>shows it arrive</li>
                 </ol>
@@ -102,10 +88,10 @@
             </div>
         </section>
 
-        <section class="band tint">
+        <section class="band cream">
             <div class="wrap split" id="records">
                 <div>
-                    <h2>Academic Records</h2>
+                    <div class="title"><svg class="icon" viewBox="-105 -290 210 290" aria-hidden="true"><use href="#b-records"/></svg><h2>Academic Records</h2></div>
                     <p class="lead">Students, courses and grades in one place, with search and averages.</p>
                     <p>Grades are the one thing it must never lose. You can't delete a student or a course while grades depend on it, and the page explains why.</p>
                     <p class="tech">C#, ASP.NET Core, Entity Framework Core, SQL Server</p>
@@ -115,11 +101,11 @@
             </div>
         </section>
 
-        <section class="band">
+        <section class="band coral">
             <div class="wrap split" id="study-buddy">
                 <img src="images/study-buddy.webp" width="668" height="547" loading="lazy" alt="Study Buddy matches, each with a score and the reasons for it">
                 <div>
-                    <h2>Study Buddy</h2>
+                    <div class="title"><svg class="icon" viewBox="-105 -272 210 272" aria-hidden="true"><use href="#b-study-buddy"/></svg><h2>Study Buddy</h2></div>
                     <p class="lead">Finds study partners who take your course and are free when you are.</p>
                     <p>Each match has a score and the reasons behind it, so you can see why someone is at the top. It's a demo: the students are invented and their chat replies are automatic.</p>
                     <p class="tech">JavaScript, HTML, CSS, with Python and MySQL versions of the same idea</p>
@@ -128,10 +114,10 @@
             </div>
         </section>
 
-        <section class="band tint">
+        <section class="band mint">
             <div class="wrap split" id="employees">
                 <div>
-                    <h2>Employee Manager</h2>
+                    <div class="title"><svg class="icon" viewBox="-105 -355 210 355" aria-hidden="true"><use href="#b-employees"/></svg><h2>Employee Manager</h2></div>
                     <p class="lead">Employee records from the command line, with salary statistics and CSV import.</p>
                     <p>Real spreadsheets have mistakes in them. The import keeps the good rows and gives you the line number and the reason for each one it skipped.</p>
                     <p class="tech">Python, SQLite, no other libraries</p>
@@ -155,24 +141,24 @@ Skipped 1:
             </div>
         </section>
 
-        <section class="band">
+        <section class="band cream">
             <div class="wrap pair">
                 <article id="todo">
                     <img src="images/todo.webp" width="1100" height="682" loading="lazy" alt="Smart Todo List with priorities, due dates and one overdue task">
-                    <h2>Smart Todo List</h2>
+                    <div class="title"><svg class="icon" viewBox="-105 -230 210 230" aria-hidden="true"><use href="#b-todo"/></svg><h2>Smart Todo List</h2></div>
                     <p>Priorities, due dates, search, and undo for every delete. Your tasks are saved in your own browser.</p>
                     <p class="links"><a class="button" href="demos/todo/index.html">Try the to-do list</a> <a href="https://github.com/Nessek29/smart-to-do-list-app">Code for the to-do list</a></p>
                 </article>
                 <article id="calculator">
                     <img src="images/calculator.webp" width="1100" height="682" loading="lazy" alt="Modern Calculator showing 48.5 times 3 equals 145.5">
-                    <h2>Modern Calculator</h2>
+                    <div class="title"><svg class="icon" viewBox="-105 -245 210 245" aria-hidden="true"><use href="#b-calculator"/></svg><h2>Modern Calculator</h2></div>
                     <p>Answers as you type, using a small maths parser written for it. Nothing you type is ever run as code.</p>
                     <p class="links"><a class="button" href="demos/calculator/index.html">Try the calculator</a> <a href="https://github.com/Nessek29/Calculator-App">Code for the calculator</a></p>
                 </article>
             </div>
         </section>
 
-        <section class="band tint" id="skills">
+        <section class="band sun" id="skills">
             <div class="wrap">
                 <h2>What I work with</h2>
                 <dl class="skills">
@@ -188,19 +174,20 @@ Skipped 1:
             </div>
         </section>
 
-        <section class="band" id="about">
+        <section class="band cream" id="about">
             <div class="wrap about">
                 <img src="images/avatar.svg" width="80" height="80" alt="My avatar: a small mint green character with a floating hat">
                 <div>
                     <h2>About me</h2>
                     <p class="lead">I recently finished the Web Development and Internet Applications program at Algonquin College, and I'm looking for a developer role in Ottawa.</p>
                     <p>I'm also interested in automation, AI and business analysis, where the work starts with understanding what people need.</p>
+                    <p>The little green character is my avatar. It works like the event broker in FirstEvent: it takes one message and delivers it only to the places that asked for it.</p>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="band dark" id="contact">
+    <footer class="night-band" id="contact">
         <div class="wrap">
             <h2>Let's talk</h2>
             <p class="lead">Email is the best way to reach me.</p>
@@ -208,6 +195,7 @@ Skipped 1:
                 <button type="button" class="button" id="copy">Copy email</button></p>
             <p class="links"><a href="https://www.linkedin.com/in/simbil-nessek-7916a1285/">LinkedIn</a> <a href="https://github.com/Nessek29">GitHub</a> <a href="#top">Back to top</a></p>
         </div>
+        <svg class="street night" viewBox="0 20 1374 346" aria-hidden="true"><g transform="translate(20 366) scale(1)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><g transform="translate(246 366) scale(0.72)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><g transform="translate(478 366)"><rect x="-3" y="-104" width="6" height="104" fill="#12302f"/><rect x="-13" y="-128" width="26" height="26" fill="#12302f" rx="5"/><rect x="-8" y="-123" width="16" height="16" fill="#ffd766" rx="3"/></g><g transform="translate(700 366) scale(0.8)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><g transform="translate(908 366)"><rect x="-3" y="-104" width="6" height="104" fill="#12302f"/><rect x="-13" y="-128" width="26" height="26" fill="#12302f" rx="5"/><rect x="-8" y="-123" width="16" height="16" fill="#ffd766" rx="3"/></g><g transform="translate(1136 366) scale(0.9)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><g transform="translate(1352 366) scale(1.05)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><use href="#b-firstevent" x="128" y="366"/><use href="#b-records" x="362" y="366"/><use href="#b-study-buddy" x="592" y="366"/><use href="#b-employees" x="806" y="366"/><use href="#b-todo" x="1022" y="366"/><use href="#b-calculator" x="1246" y="366"/></svg>
     </footer>
 
     <script src="script.js"></script>

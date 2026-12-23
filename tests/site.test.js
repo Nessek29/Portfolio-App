@@ -29,7 +29,7 @@ test('every picture on the home page has a description or is marked as decoratio
 test('every project the topic picker can point to has a section on the page', () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const script = fs.readFileSync(path.join(root, 'script.js'), 'utf8');
-    const topics = script.slice(script.indexOf('TOPICS'), script.indexOf('const router'));
+    const topics = script.slice(script.indexOf('TOPICS'), script.indexOf('const SPEED'));
     const ids = [...topics.matchAll(/^ {12}'?([\w-]+)'?: '/gm)].map((match) => match[1]);
     assert.ok(ids.length >= 8);
     for (const id of ids) {

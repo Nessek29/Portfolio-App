@@ -1,4 +1,4 @@
-// Pick what you are hiring for, and the message is delivered to the projects that match
+// Say what you are hiring for, and the avatar walks to the matching projects and turns the lights on
 {
     const TOPICS = {
         backend: {
@@ -8,12 +8,13 @@
         frontend: {
             firstevent: 'React and TypeScript',
             'study-buddy': 'Search, matches and chat you can try',
-            todo: 'Keyboard friendly, works on phones',
+            todo: 'Search, sorting and undo',
+            calculator: 'Answers as you type',
         },
         data: {
             employees: 'CSV import that explains each skipped row',
-            firstevent: 'Live messages and a funnel dashboard',
             records: 'Course and student averages',
+            firstevent: 'Live messages and a funnel dashboard',
         },
         analysis: {
             firstevent: 'Shows where new users give up',
@@ -21,112 +22,85 @@
             employees: 'Salary figures by department',
         },
     };
-    const router = document.getElementById('router');
-    const wires = router.querySelector('.wires');
-    const broker = router.querySelector('.broker');
-    const inputs = [...router.querySelectorAll('input')];
-    const rows = [...router.querySelectorAll('li')];
+    const SPEED = 620; // street units a second
+    const BESIDE_DOOR = 60;
+
+    const topics = document.getElementById('topics');
+    const scroller = document.getElementById('scroller');
+    const walker = document.getElementById('walker');
+    const list = document.getElementById('matches');
+    const houses = [...document.querySelectorAll('.house')];
     const stillPlease = matchMedia('(prefers-reduced-motion: reduce)');
-    let delivery = 0;
+    let x = 245;
+    let trip = 0;
 
-    const matches = () => TOPICS[inputs.find((input) => input.checked).value];
+    const doorOf = (house) => Number(house.dataset.x) + BESIDE_DOOR;
 
-    function path(from, to, on) {
-        const wire = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        const middle = (from.x + to.x) / 2;
-        const down = (from.y + to.y) / 2;
-        const curve = from.sideways
-            ? `C${middle} ${from.y} ${middle} ${to.y}`
-            : `C${from.x} ${down} ${to.x} ${down}`;
-        wire.setAttribute('d', `M${from.x} ${from.y}${curve} ${to.x} ${to.y}`);
-        wire.classList.toggle('on', on);
-        return wire;
+    function place(to) {
+        x = to;
+        walker.setAttribute('transform', `translate(${x} 388) scale(1.45)`);
+        // On a phone the street is wider than the screen, so keep the avatar in view
+        const street = scroller.scrollWidth;
+        if (street > scroller.clientWidth) scroller.scrollLeft = (x / 1374) * street - scroller.clientWidth / 2;
     }
 
-    // Side by side on a wide screen. Stacked on a narrow one, where one line in and one out is enough.
-    function draw() {
-        const base = router.getBoundingClientRect();
-        const box = (element) => {
-            const { left, right, top, bottom } = element.getBoundingClientRect();
-            return { left: left - base.left, right: right - base.left, top: top - base.top, bottom: bottom - base.top, x: (left + right) / 2 - base.left, y: (top + bottom) / 2 - base.top };
-        };
-        const centre = box(broker);
-        const chosen = matches();
-        const wide = box(rows[0]).left > centre.right;
-        let paths;
-        if (wide) {
-            const into = inputs.map((input) => {
-                const label = box(input.closest('label'));
-                return path({ x: label.right, y: label.y, sideways: true }, { x: centre.left, y: centre.y }, input.checked);
-            });
-            const out = rows.map((row) => {
-                const item = box(row);
-                return path({ x: centre.right, y: centre.y, sideways: true }, { x: item.left, y: item.y }, row.dataset.id in chosen);
-            });
-            paths = [...into, ...out];
-        } else {
-            const choices = box(router.querySelector('fieldset'));
-            paths = [
-                path({ x: centre.x, y: choices.bottom }, { x: centre.x, y: centre.top }, true),
-                path({ x: centre.x, y: centre.bottom }, { x: centre.x, y: box(rows[0]).top - 40 }, true),
-            ];
-        }
-        paths.sort((a, b) => a.classList.contains('on') - b.classList.contains('on'));
-        wires.replaceChildren(...paths);
-        const lit = paths.filter((wire) => wire.classList.contains('on'));
-        return { into: lit.slice(0, 1), out: lit.slice(1) };
-    }
-
-    function travel(paths, id) {
-        const dots = paths.map((wire) => {
-            const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-            dot.setAttribute('r', 7);
-            wires.append(dot);
-            return { dot, wire, length: wire.getTotalLength() };
-        });
+    function walk(to, id) {
+        walker.classList.add('walking');
         return new Promise((done) => {
-            const start = performance.now();
+            let last = performance.now();
             const step = (now) => {
-                const part = Math.max(0, Math.min((now - start) / 420, 1));
-                for (const { dot, wire, length } of dots) {
-                    const point = wire.getPointAtLength(length * part);
-                    dot.setAttribute('cx', point.x);
-                    dot.setAttribute('cy', point.y);
+                if (id !== trip) return done();
+                const move = SPEED * Math.min((now - last) / 1000, 0.05);
+                last = now;
+                const left = to - x;
+                if (Math.abs(left) <= move) {
+                    place(to);
+                    walker.classList.remove('walking');
+                    return done();
                 }
-                if (part < 1 && id === delivery) return requestAnimationFrame(step);
-                for (const { dot } of dots) dot.remove();
-                done();
+                place(x + Math.sign(left) * move);
+                requestAnimationFrame(step);
             };
-            step(start);
+            requestAnimationFrame(step);
         });
     }
 
-    function show() {
-        const chosen = matches();
-        for (const row of rows) {
-            const reason = chosen[row.dataset.id];
-            row.classList.toggle('on', Boolean(reason));
-            row.querySelector('span').textContent = reason || '';
+    const pause = (time) => new Promise((done) => { setTimeout(done, time); });
+
+    function describe(chosen) {
+        list.replaceChildren(...Object.entries(chosen).map(([id, reason]) => {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = `#${id}`;
+            link.textContent = houses.find((house) => house.dataset.id === id).querySelector(':scope > text').textContent;
+            item.append(link, ` ${reason}`);
+            return item;
+        }));
+    }
+
+    async function deliver(topic) {
+        const id = ++trip;
+        const chosen = TOPICS[topic];
+        describe(chosen);
+        const stops = houses.filter((house) => house.dataset.id in chosen);
+        for (const house of houses) house.classList.toggle('lit', stillPlease.matches && stops.includes(house));
+        if (stillPlease.matches) return place(doorOf(stops[0]));
+
+        // Start from whichever end of the round is closer
+        if (Math.abs(doorOf(stops.at(-1)) - x) < Math.abs(doorOf(stops[0]) - x)) stops.reverse();
+        for (const house of stops) {
+            await walk(doorOf(house), id);
+            if (id !== trip) return;
+            house.classList.add('lit');
+            walker.classList.add('hopping');
+            await pause(360);
+            walker.classList.remove('hopping');
+            if (id !== trip) return;
         }
     }
 
-    async function deliver() {
-        const id = ++delivery;
-        show();
-        const { into, out } = draw();
-        if (stillPlease.matches) return;
-        broker.classList.remove('busy');
-        await travel(into, id);
-        if (id !== delivery) return;
-        broker.classList.add('busy');
-        await travel(out, id);
-    }
-
-    for (const input of inputs) input.addEventListener('change', deliver);
-    const resize = new ResizeObserver(() => { delivery++; draw(); });
-    resize.observe(router);
-    show();
-    document.fonts.ready.then(deliver);
+    topics.addEventListener('change', (event) => deliver(event.target.value));
+    deliver(topics.querySelector(':checked').value);
 }
 
 // Copy the email address. If the browser refuses, select it so the visitor can copy it themselves.

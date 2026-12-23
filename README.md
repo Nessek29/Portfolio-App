@@ -2,11 +2,11 @@
 
 My portfolio site: what I have built, how it works, and how to reach me. It is plain HTML, CSS and JavaScript, with no libraries.
 
-![The home page: pick what you are hiring for, and my avatar passes the message to the matching projects](docs/home.png)
+![The home page: pick what you are hiring for, and my avatar turns on the lights in the matching buildings](docs/home.png)
 
 ## Features
 
-- Pick what you are hiring for, and the matching projects light up. It works like topics on an event broker
+- Every building on the street is a project. Say what you are hiring for, and my avatar walks to the matching ones and turns on the lights
 - Study Buddy, the to-do list and the calculator can be tried on the site
 - Works on phones and with a keyboard
 - Respects the "reduce motion" setting
@@ -27,6 +27,6 @@ npm test
 
 The apps in `demos/` are copies from their own repositories. Change them there first, then copy the files here.
 
-## Font
+## Fonts
 
-Schibsted Grotesk, under the SIL Open Font License. The licence is in `fonts/`.
+Gabarito and Figtree, both under the SIL Open Font License. The licences are in `fonts/`.
