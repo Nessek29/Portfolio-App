@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find study partners who share your course and your free time.">
+    <title>Matches - Study Buddy</title>
+    <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+    <nav class="navbar" aria-label="Main">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Study Buddy</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="matching.html" aria-current="page">Matches</a></li>
+                <li><a href="groups.html">Groups</a></li>
+                <li><a href="chat.html">Chat</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="panel">
+            <h1>Join Study Buddy</h1>
+            <form id="registrationForm" novalidate>
+                <div class="two-columns">
+                    <div class="form-group">
+                        <label for="firstName">First name</label>
+                        <input type="text" id="firstName" name="firstName" maxlength="40" autocomplete="given-name">
+                        <span class="field-error" data-for="firstName" role="alert"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last name</label>
+                        <input type="text" id="lastName" name="lastName" maxlength="40" autocomplete="family-name">
+                        <span class="field-error" data-for="lastName" role="alert"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="course">Course</label>
+                    <select id="course" name="course">
+                        <option value="">Select your course...</option>
+                    </select>
+                    <span class="field-error" data-for="course" role="alert"></span>
+                </div>
+                <div class="form-group">
+                    <label for="level">Education level</label>
+                    <select id="level" name="level">
+                        <option value="">Select your level...</option>
+                    </select>
+                    <span class="field-error" data-for="level" role="alert"></span>
+                </div>
+                <div class="form-group">
+                    <label for="learningStyle">Learning style</label>
+                    <select id="learningStyle" name="learningStyle">
+                        <option value="">Select your style...</option>
+                    </select>
+                    <span class="field-error" data-for="learningStyle" role="alert"></span>
+                </div>
+                <fieldset class="form-group">
+                    <legend>When are you free?</legend>
+                    <div class="checks" id="times"></div>
+                    <span class="field-error" data-for="availability" role="alert"></span>
+                </fieldset>
+                <button type="submit" class="btn btn-wide" id="submitBtn">Find my matches</button>
+            </form>
+        </div>
+
+        <section class="panel" id="matchesSection" hidden>
+            <h2 id="matchesTitle" tabindex="-1">Your study matches</h2>
+            <p class="center" id="matchesIntro"></p>
+            <ul class="cards" id="matches"></ul>
+        </section>
+    </main>
+
+    <script src="studybuddy.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

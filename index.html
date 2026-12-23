@@ -1,223 +1,188 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Simbil Nessek, software developer in Ottawa. Projects in C#, Python, JavaScript and SQL.">
-    <title>Simbil Nessek - Software Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simbil Nessek, software developer</title>
+    <meta name="claude:search" content="A personal portfolio site for a software developer in Ottawa, with project case studies, playable demos, skills and contact details. Pixel art sunset scene with a small green character that follows the pointer.">
+    <meta name="description" content="Simbil Nessek is a software developer in Ottawa. Case studies and playable demos in Java, C#, Python and JavaScript.">
+    <meta property="og:title" content="Simbil Nessek, software developer in Ottawa">
+    <meta property="og:description" content="Case studies and playable demos in Java, C#, Python and JavaScript.">
+    <link rel="icon" href="images/avatar.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/pixel.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <nav class="navbar" aria-label="Main">
-        <div class="nav-container">
-            <a href="#home" class="nav-logo">Simbil Nessek</a>
-            <ul class="nav-menu" id="navMenu">
-                <li class="nav-item">
-                    <a href="#home" class="nav-link">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#about" class="nav-link">About</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#projects" class="nav-link">Projects</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#contact" class="nav-link">Contact</a>
-                </li>
-            </ul>
-            <div class="nav-buttons">
-                <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to dark theme">☾</button>
-                <button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </button>
-            </div>
+    <a class="skip" href="#work">Skip to my work</a>
+
+    <header class="hero" id="top">
+        <nav aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#skills">Skills</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="intro">
+            <h1>Simbil Nessek</h1>
+            <p class="role">Software developer in Ottawa</p>
+            <p>I build web apps from the database to the page, and I test them until they hold up.</p>
+            <p class="actions">
+                <a class="button" href="#work">See my work</a>
+                <a class="button plain" href="#contact">Contact me</a>
+            </p>
         </div>
-    </nav>
+        <div class="scene" aria-hidden="true">
+            <img src="images/ottawa.svg" alt="">
+            <svg class="avatar" id="walker" viewBox="0 -12 50 62" shape-rendering="crispEdges">
+                <g class="hat"><path fill="#96dfb4" d="M10 0h30v10H10z"/><path fill="#5cb98a" d="M10 8h30v2H10z"/></g>
+                <g class="leg left"><path fill="#96dfb4" d="M10 38h10v12H10z"/><path fill="#5cb98a" d="M18 38h2v12h-2z"/></g>
+                <g class="leg right"><path fill="#96dfb4" d="M30 38h10v12H30z"/><path fill="#5cb98a" d="M38 38h2v12h-2z"/></g>
+                <path fill="#96dfb4" d="M20 20h10v10h20v10H0V30h20z"/><path fill="#5cb98a" d="M0 38h50v2H0z"/>
+                <path class="eyes" fill="#12302f" d="M22 23h2v4h-2zM26 23h2v4h-2z"/>
+            </svg>
+        </div>
+    </header>
 
     <main>
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Hi, I'm <span class="highlight">Simbil Nessek</span></h1>
-            <p class="hero-subtitle">Software Developer</p>
-            <p class="hero-description">I build web apps and tools in C#, Python and JavaScript, from the database to the page.</p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn btn-primary">View My Work</a>
-                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-            </div>
-        </div>
-        <div class="hero-image">
-            <div class="profile-photo-container">
-                <img src="images/avatar.svg" alt="My avatar, a small mint green pixel character" class="profile-photo" width="700" height="700">
-            </div>
-        </div>
-    </section>
-
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>I recently finished the Web Development and Internet Applications program at Algonquin College in Ottawa. I like making software that is clear to use and dependable, and I test what I build.</p>
-                    <div class="skills">
-                        <h3>Skills</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">HTML5</span>
-                            <span class="skill-tag">CSS3</span>
-                            <span class="skill-tag">JavaScript</span>
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">C#</span>
-                            <span class="skill-tag">SQL</span>
-                            <span class="skill-tag">React</span>
-                            <span class="skill-tag">Entity Framework Core</span>
-                            <span class="skill-tag">Bootstrap</span>
-                            <span class="skill-tag">ASP.NET Core</span>
-                        </div>
-                    </div>
+        <section class="band teal" id="work">
+            <div class="wrap feature">
+                <div>
+                    <h2>FirstEvent</h2>
+                    <p class="lead">Takes a new developer from sign-up to their first real-time message through a Solace event broker, in four steps.</p>
+                    <p>Many people sign up for a developer platform and leave before they see it work. FirstEvent gets them to one real result, then shows the owner where people give up.</p>
+                    <ul class="points">
+                        <li><strong>The server decides when a step is done.</strong> The browser can't mark a step complete.</li>
+                        <li><strong>It survives an outage.</strong> If the broker goes down, the app stays up, says so clearly, and keeps trying to reconnect.</li>
+                        <li><strong>Nothing counts twice.</strong> A database rule blocks duplicates, even when messages arrive out of order.</li>
+                    </ul>
+                    <p class="tech">Java 21, Spring Boot, Solace PubSub+, PostgreSQL, React, TypeScript, Docker</p>
+                    <p class="note">The code is private for now. I'm happy to walk you through it.</p>
                 </div>
-                <div class="about-stats">
-                    <div class="stat">
-                        <h3>6</h3>
-                        <p>Projects Below</p>
-                    </div>
-                    <div class="stat">
-                        <h3>2</h3>
-                        <p>Years of Study</p>
-                    </div>
-                    <div class="stat">
-                        <h3>4</h3>
-                        <p>Languages Used in Them</p>
-                    </div>
+                <div class="shots">
+                    <img src="images/firstevent-send.webp" width="1100" height="897" alt="FirstEvent, step 3 of 4: a form for writing a message and sending it to a topic on the Solace broker">
+                    <img src="images/firstevent-funnel.webp" width="1100" height="897" loading="lazy" alt="The FirstEvent funnel dashboard with sample data, showing how many users finish each step">
                 </div>
             </div>
-        </div>
-    </section>
-
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">My Projects</h2>
-            <div class="projects-grid">
-                <article class="project-card">
-                    <img class="project-image" src="images/records.jpg" alt="" loading="lazy" width="800" height="480">
-                    <div class="project-content">
-                        <h3>Academic Records</h3>
-                        <p>Keeps students, courses and grades in SQL Server, with search, averages and safe deletes.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">C#</span>
-                            <span class="tech-tag">ASP.NET Core</span>
-                            <span class="tech-tag">EF Core</span>
-                            <span class="tech-tag">SQL Server</span>
-                        </div>
-                        <a href="https://github.com/Nessek29/Academic-Record-Management-System" class="project-link" aria-label="View Academic Records on GitHub">View on GitHub</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <img class="project-image" src="images/study-buddy.jpg" alt="" loading="lazy" width="800" height="480">
-                    <div class="project-content">
-                        <h3>Study Buddy</h3>
-                        <p>Ranks study partners by course and free time, and shows why each one fits. Includes groups and a demo chat.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag">HTML</span>
-                            <span class="tech-tag">CSS</span>
-                        </div>
-                        <a href="https://github.com/Nessek29/Find-A-Study-Buddy" class="project-link" aria-label="View Study Buddy on GitHub">View on GitHub</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-image" aria-hidden="true">&gt;_</div>
-                    <div class="project-content">
-                        <h3>Employee Manager</h3>
-                        <p>A command-line app for employee records, with statistics and CSV import that explains every skipped row.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">SQLite</span>
-                            <span class="tech-tag">CSV</span>
-                        </div>
-                        <a href="https://github.com/Nessek29/employee-management-python" class="project-link" aria-label="View Employee Manager on GitHub">View on GitHub</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <img class="project-image" src="images/todo.jpg" alt="" loading="lazy" width="800" height="480">
-                    <div class="project-content">
-                        <h3>Smart Todo List</h3>
-                        <p>Tasks with priorities, due dates, search and undo, saved in the browser.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag">HTML</span>
-                            <span class="tech-tag">CSS</span>
-                        </div>
-                        <a href="https://github.com/Nessek29/smart-to-do-list-app" class="project-link" aria-label="View Smart Todo List on GitHub">View on GitHub</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <img class="project-image" src="images/calculator.jpg" alt="" loading="lazy" width="800" height="480">
-                    <div class="project-content">
-                        <h3>Modern Calculator</h3>
-                        <p>Live results, history and keyboard support, powered by a small parser written from scratch.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag">HTML</span>
-                            <span class="tech-tag">CSS</span>
-                        </div>
-                        <a href="https://github.com/Nessek29/Calculator-App" class="project-link" aria-label="View Modern Calculator on GitHub">View on GitHub</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-image" aria-hidden="true">✈</div>
-                    <div class="project-content">
-                        <h3>Travel App</h3>
-                        <p>A travel planner built with Blazor, Entity Framework and a database.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">C#</span>
-                            <span class="tech-tag">Blazor</span>
-                            <span class="tech-tag">Entity Framework</span>
-                        </div>
-                        <a href="https://github.com/cst8253-S25/travel-application-Nessek29" class="project-link" aria-label="View Travel App on GitHub">View on GitHub</a>
-                    </div>
-                </article>
+            <div class="wrap">
+                <h3 class="flow-title">What happens when you press Send</h3>
+                <ol class="flow">
+                    <li><strong>React page</strong>sends your message</li>
+                    <li><strong>Spring Boot</strong>checks it and publishes it</li>
+                    <li><strong>Solace broker</strong>delivers it to subscribers</li>
+                    <li><strong>Spring Boot</strong>receives it and records the step</li>
+                    <li><strong>React page</strong>shows it arrive</li>
+                </ol>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Let's Connect!</h3>
-                    <p>I'm always interested in new opportunities and collaborations. Feel free to reach out!</p>
-                    <div class="contact-links">
-                        <a href="mailto:ness0029@algonquinlive.com" class="contact-link" id="emailLink">ness0029@algonquinlive.com</a>
-                        <a href="https://github.com/Nessek29" class="contact-link">GitHub</a>
-                        <a href="https://www.linkedin.com/in/simbil-nessek-7916a1285/" class="contact-link">LinkedIn</a>
-                    </div>
+        <section class="band cream">
+            <div class="wrap project">
+                <img src="images/records.webp" width="1000" height="600" loading="lazy" alt="The student list in Academic Records, with the number of courses and average grade for each student">
+                <div>
+                    <h2>Academic Records</h2>
+                    <p class="lead">Students, courses and grades in one place, with search and averages.</p>
+                    <p>Grades are the one thing it must never lose. You can't delete a student or a course while grades depend on it, and the page explains why. Its tests use the pages the way a browser does.</p>
+                    <p class="tech">C#, ASP.NET Core, Entity Framework Core, SQL Server</p>
+                    <p class="links"><a href="https://github.com/Nessek29/Academic-Record-Management-System">Code for Academic Records</a></p>
                 </div>
-                <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Your name</label>
-                        <input type="text" id="name" name="name" autocomplete="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Your message</label>
-                        <textarea id="message" name="message" rows="5" maxlength="1500" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Write the email</button>
-                    <p class="form-note" id="formNote" role="status">This opens your email app with the message ready to send.</p>
-                </form>
             </div>
-        </div>
-    </section>
+        </section>
 
+        <section class="band coral">
+            <div class="wrap project flip">
+                <img src="images/study-buddy.webp" width="668" height="547" loading="lazy" alt="Study Buddy matches, each with a score and the reasons for it">
+                <div>
+                    <h2>Study Buddy</h2>
+                    <p class="lead">Finds study partners who take your course and are free when you are.</p>
+                    <p>Each match has a score and the reasons behind it, so you can see why someone is at the top. It's a demo: the students are invented and their chat replies are automatic.</p>
+                    <p class="tech">JavaScript, HTML, CSS, with Python and MySQL versions of the same idea</p>
+                    <p class="links"><a class="button" href="demos/study-buddy/index.html">Try Study Buddy</a> <a href="https://github.com/Nessek29/Find-A-Study-Buddy">Code for Study Buddy</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band ink">
+            <div class="wrap project">
+                <div class="terminal" tabindex="0" role="region" aria-label="Sample output from Employee Manager">
+<pre>Choose: 7
+
+Department       Employees     Average
+---------------  ---------  ----------
+IT                       3  $79,333.33
+Finance                  1  $65,000.00
+Human Resources          1  $70,000.00
+
+Choose: 9
+CSV file to import: new_hires.csv
+Added 2 employees
+Skipped 1:
+  Line 3: Salary must be a number</pre>
+                </div>
+                <div>
+                    <h2>Employee Manager</h2>
+                    <p class="lead">Employee records from the command line, with salary statistics and CSV import.</p>
+                    <p>Real spreadsheets have mistakes in them. The import keeps the good rows and gives you the line number and the reason for each one it skipped.</p>
+                    <p class="tech">Python, SQLite, no other libraries</p>
+                    <p class="links"><a href="https://github.com/Nessek29/employee-management-python">Code for Employee Manager</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="band cream">
+            <div class="wrap pair">
+                <article>
+                    <img src="images/todo.webp" width="1100" height="682" loading="lazy" alt="Smart Todo List with priorities, due dates and one overdue task">
+                    <h2>Smart Todo List</h2>
+                    <p>Priorities, due dates, search, and undo for every delete. Your tasks are saved in your own browser.</p>
+                    <p class="links"><a class="button" href="demos/todo/index.html">Try the to-do list</a> <a href="https://github.com/Nessek29/smart-to-do-list-app">Code for the to-do list</a></p>
+                </article>
+                <article>
+                    <img src="images/calculator.webp" width="1100" height="682" loading="lazy" alt="Modern Calculator showing 48.5 times 3 equals 145.5">
+                    <h2>Modern Calculator</h2>
+                    <p>Answers as you type, using a small maths parser written for it. Nothing you type is ever run as code.</p>
+                    <p class="links"><a class="button" href="demos/calculator/index.html">Try the calculator</a> <a href="https://github.com/Nessek29/Calculator-App">Code for the calculator</a></p>
+                </article>
+            </div>
+        </section>
+
+        <section class="band sun" id="skills">
+            <div class="wrap">
+                <h2>What I work with</h2>
+                <dl class="skills">
+                    <div><dt>Java and Spring Boot</dt><dd>FirstEvent</dd></div>
+                    <div><dt>Event messaging with Solace</dt><dd>FirstEvent</dd></div>
+                    <div><dt>React and TypeScript</dt><dd>FirstEvent</dd></div>
+                    <div><dt>C# and ASP.NET Core</dt><dd>Academic Records</dd></div>
+                    <div><dt>Python</dt><dd>Employee Manager, Study Buddy</dd></div>
+                    <div><dt>JavaScript, HTML and CSS</dt><dd>Study Buddy, Todo List, Calculator, this site</dd></div>
+                    <div><dt>PostgreSQL, SQL Server, MySQL, SQLite</dt><dd>FirstEvent, Academic Records, Study Buddy, Employee Manager</dd></div>
+                    <div><dt>Automated testing</dt><dd>Every project here</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="band cream" id="about">
+            <div class="wrap about">
+                <img class="portrait" src="images/avatar.svg" width="80" height="80" alt="My avatar: a small mint green pixel character with a floating hat">
+                <div>
+                    <h2>About me</h2>
+                    <p class="lead">I recently finished the Web Development and Internet Applications program at Algonquin College, and I'm looking for a developer role in Ottawa.</p>
+                    <p>I'm also interested in automation, AI and business analysis, where the work starts with understanding what people need. The little green character is my GitHub avatar. I gave it legs and a job.</p>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <script src="email.js"></script>
+    <footer class="band teal" id="contact">
+        <div class="wrap">
+            <h2>Let's talk</h2>
+            <p class="lead">Email is the best way to reach me.</p>
+            <p class="email"><a href="mailto:ness0029@algonquinlive.com" id="email">ness0029@algonquinlive.com</a>
+                <button type="button" class="button" id="copy">Copy email</button></p>
+            <p class="links"><a href="https://www.linkedin.com/in/simbil-nessek-7916a1285/">LinkedIn</a> <a href="https://github.com/Nessek29">GitHub</a> <a href="#top">Back to top</a></p>
+        </div>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>

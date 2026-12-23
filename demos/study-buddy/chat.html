@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find study partners who share your course and your free time.">
+    <title>Chat - Study Buddy</title>
+    <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+    <nav class="navbar" aria-label="Main">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Study Buddy</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="matching.html">Matches</a></li>
+                <li><a href="groups.html">Groups</a></li>
+                <li><a href="chat.html" aria-current="page">Chat</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="panel">
+            <h1 id="chatTitle">Chat</h1>
+            <ul class="chat-people" id="chatPeople" aria-label="Your chats"></ul>
+            <p class="center" id="chatEmpty" hidden>Choose someone from <a href="matching.html">your matches</a> to start a chat.</p>
+            <form id="chatForm">
+                <p class="center muted">Demo: replies are automatic.</p>
+                <ul class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Messages" tabindex="0"></ul>
+                <div class="chat-form">
+                    <input type="text" class="message-input" id="messageInput" placeholder="Type your message..." aria-label="Message" autocomplete="off">
+                    <button type="submit" class="btn">Send</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="studybuddy.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A calculator with live results, history, keyboard support and a dark theme.">
+    <title>Modern Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="calculator-container">
+        <div class="calculator">
+            <div class="calculator-header">
+                <h1>Modern Calculator</h1>
+                <button type="button" id="themeBtn" class="theme-btn" aria-label="Switch to dark theme">☾</button>
+            </div>
+
+            <div class="display">
+                <div class="display-expression" id="expression">0</div>
+                <div class="display-result" id="result" role="status">0</div>
+            </div>
+
+            <div class="buttons">
+                <button type="button" class="btn btn-clear" data-key="clear" aria-label="Clear all">C</button>
+                <button type="button" class="btn btn-clear" data-key="entry" aria-label="Clear entry">CE</button>
+                <button type="button" class="btn btn-operator" data-key="delete" aria-label="Delete last character">⌫</button>
+                <button type="button" class="btn btn-operator" data-key="/" aria-label="Divide">÷</button>
+
+                <button type="button" class="btn btn-number" data-key="7">7</button>
+                <button type="button" class="btn btn-number" data-key="8">8</button>
+                <button type="button" class="btn btn-number" data-key="9">9</button>
+                <button type="button" class="btn btn-operator" data-key="*" aria-label="Multiply">×</button>
+
+                <button type="button" class="btn btn-number" data-key="4">4</button>
+                <button type="button" class="btn btn-number" data-key="5">5</button>
+                <button type="button" class="btn btn-number" data-key="6">6</button>
+                <button type="button" class="btn btn-operator" data-key="-" aria-label="Subtract">−</button>
+
+                <button type="button" class="btn btn-number" data-key="1">1</button>
+                <button type="button" class="btn btn-number" data-key="2">2</button>
+                <button type="button" class="btn btn-number" data-key="3">3</button>
+                <button type="button" class="btn btn-operator" data-key="+" aria-label="Add">+</button>
+
+                <button type="button" class="btn btn-number btn-zero" data-key="0">0</button>
+                <button type="button" class="btn btn-number" data-key="." aria-label="Decimal point">.</button>
+                <button type="button" class="btn btn-equals" data-key="=" aria-label="Equals">=</button>
+            </div>
+
+            <div class="history-section">
+                <h2>History</h2>
+                <div class="history-list" id="historyList"></div>
+                <button type="button" class="btn btn-clear-history" id="clearHistory">Clear History</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="calculator.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

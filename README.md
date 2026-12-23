@@ -1,17 +1,15 @@
 # Portfolio
 
-My portfolio site: who I am, what I have built, and how to reach me. It is plain HTML, CSS and JavaScript, with no libraries.
+My portfolio site: what I have built, how it works, and how to reach me. It is plain HTML, CSS and JavaScript, with no libraries.
 
-| Light | Dark |
-| --- | --- |
-| ![The site in the light theme](docs/light.png) | ![The site in the dark theme](docs/dark.png) |
+![The home page: Parliament Hill in pixel art at sunset, with my avatar standing in front](docs/home.png)
 
 ## Features
 
-- Light and dark theme, which follows the visitor's device until they choose
+- My avatar walks towards your pointer, and jumps when you click or tap
+- Study Buddy, the to-do list and the calculator can be tried on the site
 - Works on phones and with a keyboard
 - Respects the "reduce motion" setting
-- The contact form opens the visitor's email app with the message ready to send, because the site has no server
 
 ## Run it
 
@@ -24,3 +22,11 @@ With [Node.js](https://nodejs.org) 20 or newer (there is nothing to install):
 ```bash
 npm test
 ```
+
+## Demos
+
+The apps in `demos/` are copies from their own repositories. Change them there first, then copy the files here.
+
+## Fonts
+
+Pixelify Sans and Figtree, both under the SIL Open Font License. The licences are in `fonts/`.

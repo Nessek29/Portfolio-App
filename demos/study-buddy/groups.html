@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find study partners who share your course and your free time.">
+    <title>Groups - Study Buddy</title>
+    <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+    <nav class="navbar" aria-label="Main">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Study Buddy</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="matching.html">Matches</a></li>
+                <li><a href="groups.html" aria-current="page">Groups</a></li>
+                <li><a href="chat.html">Chat</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="panel">
+            <h1 id="groupsTitle" tabindex="-1">Study groups</h1>
+            <ul class="cards" id="groups"></ul>
+        </div>
+
+        <div class="panel">
+            <h2>Start a group</h2>
+            <form id="groupForm">
+                <div class="form-group">
+                    <label for="groupName">Name</label>
+                    <input type="text" id="groupName" name="name" maxlength="40" required>
+                </div>
+                <div class="two-columns">
+                    <div class="form-group">
+                        <label for="groupCourse">Course</label>
+                        <select id="groupCourse" name="course"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="groupTime">Time</label>
+                        <select id="groupTime" name="time"></select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="groupCapacity">Number of people (2 to 10)</label>
+                    <input type="number" id="groupCapacity" name="capacity" min="2" max="10" value="4" required>
+                </div>
+                <p class="field-error" id="groupError" role="alert"></p>
+                <button type="submit" class="btn btn-wide">Create group</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="studybuddy.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

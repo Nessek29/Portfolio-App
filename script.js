@@ -1,74 +1,80 @@
-// Theme: the visitor's choice, or their device's setting until they choose
-const THEME_KEY = 'portfolio-theme';
-const themeBtn = document.getElementById('themeBtn');
+// The avatar walks along the river towards the pointer, and jumps when you click or tap
+{
+    const hero = document.querySelector('.hero');
+    const walker = document.getElementById('walker');
+    const stillPlease = matchMedia('(prefers-reduced-motion: reduce)');
+    const SPEED = 260; // pixels a second
+    const JUMP = 620;
+    const GRAVITY = 1900;
 
-function setTheme(dark) {
-    document.documentElement.classList.toggle('dark-theme', dark);
-    themeBtn.textContent = dark ? '☀' : '☾';
-    themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    let x = innerWidth * 0.46;
+    let target = x;
+    let height = 0;
+    let rise = 0;
+    let last = 0;
+    let running = false;
+
+    const limit = (value) => Math.max(8, Math.min(value, hero.clientWidth - walker.clientWidth - 8));
+
+    function frame(now) {
+        const seconds = Math.min((now - last) / 1000, 0.05);
+        last = now;
+
+        const distance = target - x;
+        const step = SPEED * seconds;
+        const walking = Math.abs(distance) > step;
+        x = walking ? x + Math.sign(distance) * step : target;
+
+        rise -= GRAVITY * seconds;
+        height = Math.max(0, height + rise * seconds);
+        if (height === 0) rise = 0;
+
+        walker.classList.toggle('walking', walking && height === 0);
+        walker.style.transform = `translate(${x}px, ${-height}px)`;
+
+        running = walking || height > 0;
+        if (running) requestAnimationFrame(frame);
+    }
+
+    function wake() {
+        if (running || stillPlease.matches) return;
+        running = true;
+        last = performance.now();
+        requestAnimationFrame(frame);
+    }
+
+    function follow(event) {
+        target = limit(event.clientX - walker.clientWidth / 2);
+        wake();
+    }
+
+    hero.addEventListener('pointermove', follow);
+    hero.addEventListener('pointerdown', (event) => {
+        if (event.target.closest('a')) return;
+        if (height === 0) {
+            rise = JUMP;
+            height = 1;
+        }
+        follow(event);
+    });
+    addEventListener('resize', () => {
+        target = limit(target);
+        wake();
+    });
 }
 
-function savedTheme() {
-    try {
-        return localStorage.getItem(THEME_KEY);
-    } catch {
-        return null; // storage is turned off
-    }
+// Copy the email address. If the browser refuses, select it so the visitor can copy it themselves.
+{
+    const button = document.getElementById('copy');
+    const email = document.getElementById('email');
+    button.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(email.textContent);
+            button.textContent = 'Copied';
+        } catch {
+            getSelection().selectAllChildren(email);
+            button.textContent = 'Press copy';
+        }
+        setTimeout(() => { button.textContent = 'Copy email'; }, 2500);
+    });
 }
-
-setTheme(savedTheme() ? savedTheme() === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
-
-themeBtn.addEventListener('click', () => {
-    const dark = !document.documentElement.classList.contains('dark-theme');
-    setTheme(dark);
-    try {
-        localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
-    } catch {
-        // The theme still changes, but won't be remembered
-    }
-});
-
-// Mobile menu
-const hamburger = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav-menu');
-
-function setMenu(open) {
-    hamburger.classList.toggle('active', open);
-    navMenu.classList.toggle('active', open);
-    hamburger.setAttribute('aria-expanded', open);
-}
-
-hamburger.addEventListener('click', () => setMenu(!navMenu.classList.contains('active')));
-navMenu.addEventListener('click', (event) => {
-    if (event.target.matches('.nav-link')) setMenu(false);
-});
-document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && navMenu.classList.contains('active')) {
-        setMenu(false);
-        hamburger.focus();
-    }
-});
-
-// Fade cards in as they come into view
-const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('shown');
-        observer.unobserve(entry.target);
-    }
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.project-card, .stat, .contact-form').forEach((element) => {
-    element.classList.add('reveal');
-    observer.observe(element);
-});
-
-// Contact form: this site has no server, so it opens the visitor's own email app
-const form = document.getElementById('contactForm');
-form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const address = document.getElementById('emailLink').textContent.trim();
-    location.href = emailLink(address, form.elements.name.value, form.elements.message.value);
-    document.getElementById('formNote').textContent =
-        `Your email app should open now. If it doesn't, write to ${address}.`;
-});
