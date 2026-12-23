@@ -10,6 +10,7 @@
             'study-buddy': 'Search, matches and chat you can try',
             todo: 'Search, sorting and undo',
             calculator: 'Answers as you type',
+            landly: 'Next.js and TypeScript, in three languages',
         },
         data: {
             employees: 'CSV import that explains each skipped row',
@@ -42,7 +43,7 @@
         walker.setAttribute('transform', `translate(${x} 388) scale(1.45)`);
         // On a phone the street is wider than the screen, so keep the avatar in view
         const street = scroller.scrollWidth;
-        if (street > scroller.clientWidth) scroller.scrollLeft = (x / 1374) * street - scroller.clientWidth / 2;
+        if (street > scroller.clientWidth) scroller.scrollLeft = (x / 1594) * street - scroller.clientWidth / 2;
     }
 
     function walk(to, id) {
