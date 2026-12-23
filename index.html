@@ -44,28 +44,90 @@
         </div>
 
         <div class="wrap results">
-            <ul id="matches" aria-live="polite">
-                <li><a href="#firstevent">FirstEvent</a> Java and Spring Boot with a Solace broker</li>
-                <li><a href="#records">Academic Records</a> C#, ASP.NET Core and SQL Server</li>
-            </ul>
+            <p id="matches" aria-live="polite">Lights on: 2 projects for backend</p>
+            <a class="button" href="#work">See my projects</a>
         </div>
     </header>
 
     <main>
-        <section class="band teal" id="work">
-            <div class="wrap" id="firstevent">
-                <div class="split top">
-                    <div>
-                        <div class="title"><svg class="icon" viewBox="-105 -345 210 345" aria-hidden="true"><use href="#b-firstevent"/></svg><h2>FirstEvent</h2></div>
-                        <p class="lead">Takes a new developer from sign-up to their first real-time message through a Solace event broker, in four steps.</p>
-                        <p>Many people sign up for a developer platform and leave before they see it work. FirstEvent gets them to one real result, then shows the owner where people give up.</p>
-                        <p class="tech">Java 21, Spring Boot, Solace PubSub+, PostgreSQL, React, TypeScript, Docker</p>
-                        <p>The code is private for now. I'm happy to walk you through it.</p>
-                    </div>
-                    <img src="images/firstevent-send.webp" width="1100" height="897" alt="FirstEvent, step 3 of 4: a form for writing a message and sending it to a topic on the Solace broker">
+        <section class="band cream" id="work">
+            <div class="wrap">
+                <h2>Projects</h2>
+                <p class="lead">Try them right here, or read the code.</p>
+                <div class="cards">
+                    <article class="card featured" id="firstevent" data-card="firstevent">
+                        <div class="shot"><img src="images/firstevent-send.webp" width="1100" height="897" alt="FirstEvent, step 3 of 4: a form for writing a message and sending it to a topic on the Solace broker"><svg class="icon" viewBox="-105 -345 210 345" aria-hidden="true"><use href="#b-firstevent"/></svg></div>
+                        <div class="info">
+                            <p class="match" hidden></p>
+                            <h3>FirstEvent</h3>
+                            <p class="lead">Takes a new developer from sign-up to their first real-time message through a Solace event broker, in four steps.</p>
+                            <p>Many people sign up for a developer platform and leave before they see it work. FirstEvent gets them to one real result, then shows the owner where people give up.</p>
+                            <ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>Solace PubSub+</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Docker</li></ul>
+                            <p class="buttons"><a class="button" href="#case-study">See how it works</a></p>
+                        </div>
+                    </article>
+                    <article class="card brick" id="records" data-card="records">
+                        <div class="shot"><img src="images/records.webp" width="1000" height="600" loading="lazy" alt="The student list in Academic Records, with the number of courses and average grade for each student"><svg class="icon" viewBox="-105 -290 210 290" aria-hidden="true"><use href="#b-records"/></svg></div>
+                        <div class="info">
+                            <p class="match" hidden></p>
+                            <h3>Academic Records</h3>
+                            <p>Students, courses and grades in one place. You can't delete anything that grades depend on, and the page explains why.</p>
+                            <ul class="tags"><li>C#</li><li>ASP.NET Core</li><li>Entity Framework</li><li>SQL Server</li></ul>
+                            <p class="buttons"><a class="button line" href="https://github.com/Nessek29/Academic-Record-Management-System" aria-label="Code for Academic Records on GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.550-.170.550-.380v-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.600 7.600 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480v2.190c0 .210.150.460.550.380A8 8 0 0 0 8 0z"/></svg> Code</a></p>
+                        </div>
+                    </article>
+                    <article class="card sunny" id="study-buddy" data-card="study-buddy">
+                        <div class="shot"><img src="images/study-buddy.webp" width="668" height="547" loading="lazy" alt="Study Buddy matches, each with a score and the reasons for it"><svg class="icon" viewBox="-105 -272 210 272" aria-hidden="true"><use href="#b-study-buddy"/></svg></div>
+                        <div class="info">
+                            <p class="match" hidden></p>
+                            <h3>Study Buddy</h3>
+                            <p>Finds study partners who take your course and are free when you are, and shows why each one matches. The students in the demo are invented.</p>
+                            <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Python</li><li>MySQL</li></ul>
+                            <p class="buttons"><a class="button" href="demos/study-buddy/index.html" aria-label="Try Study Buddy">Try it</a> <a class="button line" href="https://github.com/Nessek29/Find-A-Study-Buddy" aria-label="Code for Study Buddy on GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.550-.170.550-.380v-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.600 7.600 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480v2.190c0 .210.150.460.550.380A8 8 0 0 0 8 0z"/></svg> Code</a></p>
+                        </div>
+                    </article>
+                    <article class="card minty" id="employees" data-card="employees">
+                        <div class="shot"><div class="terminal" aria-hidden="true"><pre>Choose: 9
+CSV file to import: new_hires.csv
+Added 2 employees
+Skipped 1:
+  Line 3: Salary must be a number</pre></div><svg class="icon" viewBox="-105 -355 210 355" aria-hidden="true"><use href="#b-employees"/></svg></div>
+                        <div class="info">
+                            <p class="match" hidden></p>
+                            <h3>Employee Manager</h3>
+                            <p>Employee records and salary statistics from the command line. CSV import tells you exactly which rows it skipped, and why.</p>
+                            <ul class="tags"><li>Python</li><li>SQLite</li></ul>
+                            <p class="buttons"><a class="button line" href="https://github.com/Nessek29/employee-management-python" aria-label="Code for Employee Manager on GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.550-.170.550-.380v-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.600 7.600 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480v2.190c0 .210.150.460.550.380A8 8 0 0 0 8 0z"/></svg> Code</a></p>
+                        </div>
+                    </article>
+                    <article class="card leafy" id="todo" data-card="todo">
+                        <div class="shot"><img src="images/todo.webp" width="1100" height="682" loading="lazy" alt="Smart Todo List with priorities, due dates and one overdue task"><svg class="icon" viewBox="-105 -230 210 230" aria-hidden="true"><use href="#b-todo"/></svg></div>
+                        <div class="info">
+                            <p class="match" hidden></p>
+                            <h3>Smart Todo List</h3>
+                            <p>Priorities, due dates, search, and undo for every delete. Your tasks are saved in your own browser.</p>
+                            <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+                            <p class="buttons"><a class="button" href="demos/todo/index.html" aria-label="Try Smart Todo List">Try it</a> <a class="button line" href="https://github.com/Nessek29/smart-to-do-list-app" aria-label="Code for Smart Todo List on GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.550-.170.550-.380v-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.600 7.600 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480v2.190c0 .210.150.460.550.380A8 8 0 0 0 8 0z"/></svg> Code</a></p>
+                        </div>
+                    </article>
+                    <article class="card peachy" id="calculator" data-card="calculator">
+                        <div class="shot"><img src="images/calculator.webp" width="1100" height="682" loading="lazy" alt="Modern Calculator showing 48.5 times 3 equals 145.5"><svg class="icon" viewBox="-105 -245 210 245" aria-hidden="true"><use href="#b-calculator"/></svg></div>
+                        <div class="info">
+                            <p class="match" hidden></p>
+                            <h3>Modern Calculator</h3>
+                            <p>Answers as you type, using a small maths parser written for it. Nothing you type is ever run as code.</p>
+                            <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+                            <p class="buttons"><a class="button" href="demos/calculator/index.html" aria-label="Try Modern Calculator">Try it</a> <a class="button line" href="https://github.com/Nessek29/Calculator-App" aria-label="Code for Modern Calculator on GitHub"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.550-.170.550-.380v-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.600 7.600 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480v2.190c0 .210.150.460.550.380A8 8 0 0 0 8 0z"/></svg> Code</a></p>
+                        </div>
+                    </article>
                 </div>
+            </div>
+        </section>
 
-                <h3>What happens when you press Send</h3>
+        <section class="band teal" id="case-study">
+            <div class="wrap">
+                <h2>How FirstEvent works</h2>
+                <p class="lead">What happens when you press Send</p>
                 <ol class="flow">
                     <li><strong>React page</strong>sends your message</li>
                     <li><strong>Spring Boot</strong>checks and publishes it</li>
@@ -83,94 +145,21 @@
                             <dt>It survives an outage</dt><dd>If the broker goes down, the app stays up, says so clearly, and keeps trying to reconnect.</dd>
                             <dt>Nothing counts twice</dt><dd>A database rule blocks duplicates, even when messages arrive out of order.</dd>
                         </dl>
+                        <p>The code is private for now. I'm happy to walk you through it.</p>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <section class="band cream">
-            <div class="wrap split" id="records">
-                <div>
-                    <div class="title"><svg class="icon" viewBox="-105 -290 210 290" aria-hidden="true"><use href="#b-records"/></svg><h2>Academic Records</h2></div>
-                    <p class="lead">Students, courses and grades in one place, with search and averages.</p>
-                    <p>Grades are the one thing it must never lose. You can't delete a student or a course while grades depend on it, and the page explains why.</p>
-                    <p class="tech">C#, ASP.NET Core, Entity Framework Core, SQL Server</p>
-                    <p class="links"><a href="https://github.com/Nessek29/Academic-Record-Management-System">Code for Academic Records</a></p>
-                </div>
-                <img src="images/records.webp" width="1000" height="600" loading="lazy" alt="The student list in Academic Records, with the number of courses and average grade for each student">
-            </div>
-        </section>
-
-        <section class="band coral">
-            <div class="wrap split" id="study-buddy">
-                <img src="images/study-buddy.webp" width="668" height="547" loading="lazy" alt="Study Buddy matches, each with a score and the reasons for it">
-                <div>
-                    <div class="title"><svg class="icon" viewBox="-105 -272 210 272" aria-hidden="true"><use href="#b-study-buddy"/></svg><h2>Study Buddy</h2></div>
-                    <p class="lead">Finds study partners who take your course and are free when you are.</p>
-                    <p>Each match has a score and the reasons behind it, so you can see why someone is at the top. It's a demo: the students are invented and their chat replies are automatic.</p>
-                    <p class="tech">JavaScript, HTML, CSS, with Python and MySQL versions of the same idea</p>
-                    <p class="links"><a class="button" href="demos/study-buddy/index.html">Try Study Buddy</a> <a href="https://github.com/Nessek29/Find-A-Study-Buddy">Code for Study Buddy</a></p>
-                </div>
-            </div>
-        </section>
-
-        <section class="band mint">
-            <div class="wrap split" id="employees">
-                <div>
-                    <div class="title"><svg class="icon" viewBox="-105 -355 210 355" aria-hidden="true"><use href="#b-employees"/></svg><h2>Employee Manager</h2></div>
-                    <p class="lead">Employee records from the command line, with salary statistics and CSV import.</p>
-                    <p>Real spreadsheets have mistakes in them. The import keeps the good rows and gives you the line number and the reason for each one it skipped.</p>
-                    <p class="tech">Python, SQLite, no other libraries</p>
-                    <p class="links"><a href="https://github.com/Nessek29/employee-management-python">Code for Employee Manager</a></p>
-                </div>
-                <div class="terminal" tabindex="0" role="region" aria-label="Sample output from Employee Manager">
-<pre>Choose: 7
-
-Department       Employees     Average
----------------  ---------  ----------
-IT                       3  $79,333.33
-Finance                  1  $65,000.00
-Human Resources          1  $70,000.00
-
-Choose: 9
-CSV file to import: new_hires.csv
-Added 2 employees
-Skipped 1:
-  Line 3: Salary must be a number</pre>
-                </div>
-            </div>
-        </section>
-
-        <section class="band cream">
-            <div class="wrap pair">
-                <article id="todo">
-                    <img src="images/todo.webp" width="1100" height="682" loading="lazy" alt="Smart Todo List with priorities, due dates and one overdue task">
-                    <div class="title"><svg class="icon" viewBox="-105 -230 210 230" aria-hidden="true"><use href="#b-todo"/></svg><h2>Smart Todo List</h2></div>
-                    <p>Priorities, due dates, search, and undo for every delete. Your tasks are saved in your own browser.</p>
-                    <p class="links"><a class="button" href="demos/todo/index.html">Try the to-do list</a> <a href="https://github.com/Nessek29/smart-to-do-list-app">Code for the to-do list</a></p>
-                </article>
-                <article id="calculator">
-                    <img src="images/calculator.webp" width="1100" height="682" loading="lazy" alt="Modern Calculator showing 48.5 times 3 equals 145.5">
-                    <div class="title"><svg class="icon" viewBox="-105 -245 210 245" aria-hidden="true"><use href="#b-calculator"/></svg><h2>Modern Calculator</h2></div>
-                    <p>Answers as you type, using a small maths parser written for it. Nothing you type is ever run as code.</p>
-                    <p class="links"><a class="button" href="demos/calculator/index.html">Try the calculator</a> <a href="https://github.com/Nessek29/Calculator-App">Code for the calculator</a></p>
-                </article>
             </div>
         </section>
 
         <section class="band sun" id="skills">
             <div class="wrap">
                 <h2>What I work with</h2>
-                <dl class="skills">
-                    <div><dt>Java and Spring Boot</dt><dd>FirstEvent</dd></div>
-                    <div><dt>Event messaging with Solace</dt><dd>FirstEvent</dd></div>
-                    <div><dt>React and TypeScript</dt><dd>FirstEvent</dd></div>
-                    <div><dt>C# and ASP.NET Core</dt><dd>Academic Records</dd></div>
-                    <div><dt>Python</dt><dd>Employee Manager, Study Buddy</dd></div>
-                    <div><dt>JavaScript, HTML and CSS</dt><dd>Study Buddy, Todo List, Calculator, this site</dd></div>
-                    <div><dt>PostgreSQL, SQL Server, MySQL, SQLite</dt><dd>FirstEvent, Academic Records, Study Buddy, Employee Manager</dd></div>
-                    <div><dt>Automated testing</dt><dd>Every project here</dd></div>
-                </dl>
+                <div class="skills">
+                    <div><h3>Backend</h3><ul class="tags"><li>Java</li><li>Spring Boot</li><li>C#</li><li>ASP.NET Core</li><li>Python</li></ul></div>
+                    <div><h3>Frontend</h3><ul class="tags"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>HTML</li><li>CSS</li></ul></div>
+                    <div><h3>Data and messaging</h3><ul class="tags"><li>Solace</li><li>PostgreSQL</li><li>SQL Server</li><li>MySQL</li><li>SQLite</li></ul></div>
+                    <div><h3>Tools</h3><ul class="tags"><li>Automated tests</li><li>Docker</li><li>Git</li><li>GitHub</li></ul></div>
+                </div>
             </div>
         </section>
 
@@ -193,7 +182,7 @@ Skipped 1:
             <p class="lead">Email is the best way to reach me.</p>
             <p class="email"><a href="mailto:simbil.s.nessek@gmail.com" id="email">simbil.s.nessek@gmail.com</a>
                 <button type="button" class="button" id="copy">Copy email</button></p>
-            <p class="links"><a href="https://www.linkedin.com/in/simbil-nessek-7916a1285/">LinkedIn</a> <a href="https://github.com/Nessek29">GitHub</a> <a href="#top">Back to top</a></p>
+            <p class="buttons"><a class="button line" href="https://www.linkedin.com/in/simbil-nessek-7916a1285/">LinkedIn</a> <a class="button line" href="https://github.com/Nessek29"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.550-.170.550-.380v-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.600 7.600 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480v2.190c0 .210.150.460.550.380A8 8 0 0 0 8 0z"/></svg> GitHub</a> <a class="button line" href="#top">Back to top</a></p>
         </div>
         <svg class="street night" viewBox="0 20 1374 346" aria-hidden="true"><g transform="translate(20 366) scale(1)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><g transform="translate(246 366) scale(0.72)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><g transform="translate(478 366)"><rect x="-3" y="-104" width="6" height="104" fill="#12302f"/><rect x="-13" y="-128" width="26" height="26" fill="#12302f" rx="5"/><rect x="-8" y="-123" width="16" height="16" fill="#ffd766" rx="3"/></g><g transform="translate(700 366) scale(0.8)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><g transform="translate(908 366)"><rect x="-3" y="-104" width="6" height="104" fill="#12302f"/><rect x="-13" y="-128" width="26" height="26" fill="#12302f" rx="5"/><rect x="-8" y="-123" width="16" height="16" fill="#ffd766" rx="3"/></g><g transform="translate(1136 366) scale(0.9)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><g transform="translate(1352 366) scale(1.05)"><rect x="-5" y="-40" width="10" height="40" fill="#7a2a2e"/><circle cy="-66" r="34" fill="#17504c"/><path d="M0 -100a34 34 0 0 1 0 68a44 44 0 0 0 0 -68z" fill="#0d2726"/></g><use href="#b-firstevent" x="128" y="366"/><use href="#b-records" x="362" y="366"/><use href="#b-study-buddy" x="592" y="366"/><use href="#b-employees" x="806" y="366"/><use href="#b-todo" x="1022" y="366"/><use href="#b-calculator" x="1246" y="366"/></svg>
     </footer>

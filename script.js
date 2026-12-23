@@ -28,7 +28,8 @@
     const topics = document.getElementById('topics');
     const scroller = document.getElementById('scroller');
     const walker = document.getElementById('walker');
-    const list = document.getElementById('matches');
+    const status = document.getElementById('matches');
+    const cards = [...document.querySelectorAll('[data-card]')];
     const houses = [...document.querySelectorAll('.house')];
     const stillPlease = matchMedia('(prefers-reduced-motion: reduce)');
     let x = 245;
@@ -68,14 +69,13 @@
     const pause = (time) => new Promise((done) => { setTimeout(done, time); });
 
     function describe(chosen) {
-        list.replaceChildren(...Object.entries(chosen).map(([id, reason]) => {
-            const item = document.createElement('li');
-            const link = document.createElement('a');
-            link.href = `#${id}`;
-            link.textContent = houses.find((house) => house.dataset.id === id).querySelector(':scope > text').textContent;
-            item.append(link, ` ${reason}`);
-            return item;
-        }));
+        const name = topics.querySelector(':checked').closest('label').textContent.trim().toLowerCase();
+        status.textContent = `Lights on: ${Object.keys(chosen).length} projects for ${name}`;
+        for (const card of cards) {
+            const label = card.querySelector('.match');
+            label.textContent = chosen[card.dataset.card] || '';
+            label.hidden = !label.textContent;
+        }
     }
 
     async function deliver(topic) {
